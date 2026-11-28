@@ -7,14 +7,13 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
-.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;background:#062658;border-bottom:3px solid #00bfff;padding:8px 22px}
+.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;background:#062658;border-bottom:3px solid #00bfff;padding:12px 22px}
 .header .left .label{font-size:11px;color:#96c2f0;font-weight:900;letter-spacing:1px}
 .header .left .temp{font-size:25px;font-weight:900;margin-top:5px}
 .header .left .detail{font-size:12px;color:#cfe0ff;margin-top:5px;line-height:1.5}
 .header .center{text-align:center}
-.header .center img{width:100px;height:100px;object-fit:contain;display:block;margin:0 auto;background:transparent !important;border-radius:0 !important;padding:0;opacity:1;box-shadow:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
-.header .center h1{font-size:21px;margin-top:4px;white-space:nowrap}
-.header .center h2{font-size:12px;color:#00e5ff;margin-top:3px;letter-spacing:1px}
+.header .center h1{font-size:34px;margin-top:0;white-space:nowrap;line-height:1.1}
+.header .center h2{font-size:15px;color:#00e5ff;margin-top:6px;letter-spacing:2px}
 .header .right{text-align:right}
 .header .right .time{font-size:36px;font-weight:900;line-height:1}
 .header .right .date{font-size:12px;color:#bcd6ff;margin-top:5px}
@@ -26,18 +25,17 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 .slide.active{display:flex}
 .slide-title{font-size:20px;letter-spacing:.5px;width:100%;text-align:center}
 .slide-title span{display:block;font-size:11px;color:#9fb8d8;font-weight:900;margin-top:4px}
-.duty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1;min-height:0;width:100%;max-width:1240px;margin:0 auto;justify-content:center;align-items:stretch}
-.truck{background:#0a2d5e;border:1px solid #1a5fb0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:center;align-items:stretch}
+.duty-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1;min-height:0;width:100%;max-width:1240px;margin:0 auto;justify-content:center}
+.truck{background:#0a2d5e;border:1px solid #1a5fb0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
 .truck .top{padding:12px 14px;font-weight:900;font-size:17px;text-align:center}
 .truck.c444 .top{background:#2d3a2a}
 .truck.c445 .top{background:#2a3a8a}
 .truck.c446 .top{background:#d9a400;color:#000}
 .truck.c448 .top{background:#b91c1c}
-.truck .body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;align-items:center;text-align:center;justify-content:flex-start}
-.truck h5{font-size:10px;color:#ffe600;letter-spacing:.8px;text-align:center}
-.truck .officer{font-size:13px;font-weight:900;text-align:center}
+.truck .body{padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;align-items:center;text-align:center}
+.truck h5{font-size:10px;color:#ffe600;letter-spacing:.8px}
+.truck .officer{font-size:13px;font-weight:900}
 .truck ul{list-style:none;font-size:12.5px;color:#dbe8ff;line-height:1.55;text-align:center;padding:0}
-.truck ul li{text-align:center}
 .title{text-align:center;width:100%}
 .title h3{font-size:26px;color:#ffe600}
 .title p{font-size:11px;color:#9fb8d8;margin-top:5px;font-weight:900}
@@ -46,8 +44,11 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 .card{background:#0a2d5e;border:1px solid #1a5fb0;border-radius:11px;padding:10px 12px;text-align:center}
 .card h4{font-size:15px;text-align:center}
 .card .note{font-size:9px;color:#ffb800;font-weight:900;margin-top:3px;text-align:center}
-.units{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;justify-content:center}
-.unit{background:#fff;color:#b91c1c;font-weight:900;font-size:12px;padding:5px 9px;border-radius:6px}
+.units{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;justify-content:center;align-items:center}
+.ord{display:flex;align-items:center;gap:4px}
+.ord .num{background:#ffb800;color:#000;font-weight:900;font-size:11px;padding:6px 8px;border-radius:6px;min-width:36px;text-align:center}
+.ord .unit{background:#fff;color:#b91c1c;font-weight:900;font-size:12px;padding:6px 9px;border-radius:6px}
+.ord .arrow{color:#00e5ff;font-weight:900;font-size:12px}
 .full{grid-column:1 / -1}
 .dots{text-align:center;padding:0 0 5px;font-size:15px;letter-spacing:8px;color:#5b7a9e}
 .dots span.active{color:#00e5ff}
@@ -56,72 +57,49 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 </head>
 <body>
 <div class="header">
-  <div class="left"><div class="label">WEATHER</div><div class="temp" id="wTemp">--°F</div><div class="detail" id="wDetail">Loading • New Windsor NY</div></div>
-  <div class="center"><img src="logo.png" alt="Logo"><h1>NEW WINDSOR FIRE DEPARTMENT</h1><h2>QUASSAICK BRIDGE FIRE DISTRICT</h2></div>
-  <div class="right"><div class="time" id="clock">--:--</div><div class="date" id="date">--</div></div>
+<div class="left"><div class="label">WEATHER</div><div class="temp" id="wTemp">--°F</div><div class="detail" id="wDetail">Loading • New Windsor NY</div></div>
+<div class="center"><h1>NEW WINDSOR FIRE DEPARTMENT</h1><h2>QUASSAICK BRIDGE FIRE DISTRICT</h2></div>
+<div class="right"><div class="time" id="clock">--:--</div><div class="date" id="date">--</div></div>
 </div>
 <div class="alerts" id="alertBar">⚠ WEATHER ALERT: <span class="text" id="alertText">No Active Alerts • New Windsor NY</span></div>
-
 <div class="slide active" id="slide1">
-  <div class="slide-title">🚒 DECEMBER TRUCK DUTY LIST <span>RANDOMIZED • OFFICER / FIREFIGHTERS / CHAUFFEURS / TRAINEES</span></div>
-  <div class="duty-grid">
-    <div class="truck c444"><div class="top">ENGINE 444</div><div class="body">
-      <div><h5>OFFICER</h5><div class="officer">Lt. N. Hinspeter</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>N. Seymour</li><li>J. Acuna</li><li>W. Bravo</li><li>G. Resto</li><li>M. Conley</li><li>C. Padila</li><li>X. Williams</li></ul></div>
-      <div><h5>CHAUFFEURS</h5><ul><li>J. Hill</li><li>W. Hinspeter</li><li>C. Molina</li></ul></div>
-      <div><h5>DRIVER TRAINEES</h5><ul><li>Y. Rivera</li><li>T. Callahan</li><li>A. Cruz</li></ul></div>
-    </div></div>
-    <div class="truck c445"><div class="top">SQUAD 445</div><div class="body">
-      <div><h5>OFFICER</h5><div class="officer">Lt. R. Krauss</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>M. Conley</li><li>T. Schulterbrandt</li><li>C. Trinka</li><li>T. Callahan</li><li>J. Vargas</li><li>K. Colvill</li><li>J. Cruz</li></ul></div>
-      <div><h5>CHAUFFEURS</h5><ul><li>W. Farrenkoph</li><li>M. Saylor</li><li>T. Lesko</li></ul></div>
-      <div><h5>DRIVER TRAINEES</h5><ul><li>J. Callahan</li><li>N. Seymour</li></ul></div>
-    </div></div>
-    <div class="truck c446"><div class="top">ENGINE 446</div><div class="body">
-      <div><h5>OFFICER</h5><div class="officer">Lt. J. Callahan</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>T. Truong</li><li>J. Williams</li><li>A. Cruz-Martinez</li><li>N. Cabarin</li><li>S. Hinspeter</li><li>S. Verducci</li><li>E. Alvarez</li></ul></div>
-      <div><h5>CHAUFFEURS</h5><ul><li>S. McGrath</li><li>R. Robledo</li><li>D. Olsen</li></ul></div>
-      <div><h5>DRIVER TRAINEES</h5><ul><li>J. Vargas</li><li>C. Padila</li></ul></div>
-    </div></div>
-    <div class="truck c448"><div class="top">UTILITY 448</div><div class="body">
-      <div><h5>OFFICER</h5><div class="officer">Cpt. J. Resto</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>Y. Rivera</li></ul></div>
-      <div><h5>CHAUFFEURS</h5><ul><li>—</li></ul></div>
-      <div><h5>DRIVER TRAINEES</h5><ul><li>—</li></ul></div>
-    </div></div>
-  </div>
+<div class="slide-title">🚒 DECEMBER TRUCK DUTY LIST <span>RANDOMIZED • OFFICER / FIREFIGHTERS / CHAUFFEURS / TRAINEES</span></div>
+<div class="duty-grid">
+<div class="truck c444"><div class="top">ENGINE 444</div><div class="body">
+<div><h5>OFFICER</h5><div class="officer">Lt. N. Hinspeter</div></div>
+<div><h5>FIREFIGHTERS</h5><ul><li>N. Seymour</li><li>J. Acuna</li><li>W. Bravo</li><li>G. Resto</li><li>M. Conley</li><li>C. Padila</li><li>X. Williams</li></ul></div>
+<div><h5>CHAUFFEURS</h5><ul><li>J. Hill</li><li>W. Hinspeter</li><li>C. Molina</li></ul></div>
+<div><h5>DRIVER TRAINEES</h5><ul><li>Y. Rivera</li><li>T. Callahan</li><li>A. Cruz (446 Only)</li></ul></div>
+</div></div>
+<div class="truck c445"><div class="top">SQUAD 445</div><div class="body">
+<div><h5>OFFICER</h5><div class="officer">Lt. R. Krauss</div></div>
+<div><h5>FIREFIGHTERS</h5><ul><li>M. Conley</li><li>T. Schulterbrandt</li><li>C. Trinka</li><li>T. Callahan</li><li>J. Vargas</li><li>K. Colvill</li><li>J. Cruz</li></ul></div>
+<div><h5>CHAUFFEURS</h5><ul><li>W. Farrenkoph</li><li>M. Saylor</li><li>T. Lesko</li></ul></div>
+<div><h5>DRIVER TRAINEES</h5><ul><li>J. Callahan</li><li>N. Seymour</li></ul></div>
+</div></div>
+<div class="truck c446"><div class="top">ENGINE 446</div><div class="body">
+<div><h5>OFFICER</h5><div class="officer">Lt. J. Callahan</div></div>
+<div><h5>FIREFIGHTERS</h5><ul><li>T. Truong</li><li>J. Williams</li><li>A. Cruz-Martinez</li><li>N. Cabarin</li><li>S. Hinspeter</li><li>S. Verducci</li><li>E. Alvarez</li></ul></div>
+<div><h5>CHAUFFEURS</h5><ul><li>S. McGrath</li><li>R. Robledo</li><li>D. Olsen</li></ul></div>
+<div><h5>DRIVER TRAINEES</h5><ul><li>J. Vargas</li><li>C. Padila</li></ul></div>
+</div></div>
+<div class="truck c448"><div class="top">UTILITY 448</div><div class="body">
+<div><h5>OFFICER</h5><div class="officer">Cpt. J. Resto</div></div>
+<div><h5>FIREFIGHTERS</h5><ul><li>Y. Rivera</li></ul></div>
+<div><h5>CHAUFFEURS</h5><ul><li>—</li></ul></div>
+<div><h5>DRIVER TRAINEES</h5><ul><li>—</li></ul></div>
+</div></div>
 </div>
-
+</div>
 <div class="slide" id="slide2">
-  <div class="title"><h3>ORDER OF RESPONSE</h3><p></p></div>
-  <div class="ogrid">
-    <div class="ocol">
-      <div class="card"><h4>STRUCTURE FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="note" style="color:#cfe0ff">INCLUDING AUTOMATIC ALARMS, CHIMNEY FIRES, SMOKE / ODOR INVESTIGATIONS</div><div class="units"><span class="unit">ENGINE-444</span><span class="unit">RESCUE-445</span><span class="unit">ENGINE-446</span><span class="unit">M-448</span></div></div>
-      <div class="card"><h4>VEHICLE FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="units"><span class="unit">RESCUE-445</span><span class="unit">ENGINE-446</span><span class="unit">ENGINE-444</span><span class="unit">M-448</span></div></div>
-      <div class="card"><h4>MVA / EXTRACTION</h4><div class="units"><span class="unit">RESCUE-445</span><span class="unit">ENGINE-446</span><span class="unit">ENGINE-444</span><span class="unit">M-448</span></div></div>
-      <div class="card"><h4>BRUSH FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="units"><span class="unit">ENGINE-446</span><span class="unit">ENGINE-444</span><span class="unit">M-448</span><span class="unit">RESCUE-445</span></div></div>
-    </div>
-    <div class="ocol">
-      <div class="card"><h4>CO DETECTORS</h4><div class="units"><span class="unit">RESCUE-445</span><span class="unit">ENGINE-446</span><span class="unit">ENGINE-444</span></div></div>
-      <div class="card"><h4>WIRES DOWN / BURNING</h4><div class="units"><span class="unit">RESCUE-445</span><span class="unit">ENGINE-444</span><span class="unit">M-448</span></div></div>
-      <div class="card"><h4>HELICOPTER STANDBYS</h4><div class="units"><span class="unit">RESCUE-445</span><span class="unit">ENGINE-446</span></div></div>
-      <div class="card"><h4>MUTUAL AID ENGINE</h4><div class="note">ALL OTHER APPARATUS TO BE REQUESTED BY NWFD O.I.C.</div><div class="units"><span class="unit">ENGINE-444</span></div></div>
-      <div class="card"><h4>PUBLIC SERVICE CALLS</h4><div class="units"><span class="unit">M-448</span><span class="unit">RESCUE-445</span></div></div>
-    </div>
-    <div class="card full"><h4>FUEL FARM INCIDENTS</h4><div class="units"><span class="unit">ENGINE-446</span><span class="unit">M-448</span><span class="unit">TR-449</span><span class="unit">RESCUE-445</span><span class="unit">ENGINE-444</span></div></div>
-  </div>
+<div class="title"><h3>ORDER OF RESPONSE</h3><p>NUMBER IS NOW ON EACH TRUCK — READ LEFT TO RIGHT</p></div>
+<div class="ogrid">
+<div class="ocol">
+<div class="card"><h4>STRUCTURE FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="note" style="color:#cfe0ff">INCLUDING AUTOMATIC ALARMS, CHIMNEY FIRES, SMOKE / ODOR INVESTIGATIONS</div><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">M-448</span></span></div></div>
+<div class="card"><h4>VEHICLE FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">M-448</span></span></div></div>
+<div class="card"><h4>MVA / EXTRACTION</h4><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">M-448</span></span></div></div>
+<div class="card"><h4>BRUSH FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">M-448</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">RESCUE-445</span></span></div></div>
 </div>
-
-<div class="dots" id="dots"><span class="active">●</span><span>●</span></div>
-<div class="footer">NEW WINDSOR'S BRAVEST • 90 YEARS OF SERVICE</div>
-<script>
-let cur=0;let slides=[document.getElementById('slide1'),document.getElementById('slide2')];let dots=document.getElementById('dots').children;
-function show(i){cur=i;slides.forEach((s,k)=>s.classList.toggle('active',k===cur));Array.from(dots).forEach((d,k)=>d.classList.toggle('active',k===cur));}
-setInterval(()=>{show(cur===0?1:0);},15000);
-function tick(){let d=new Date();let h=d.getHours();let a=h>=12?'PM':'AM';h=h%12||12;document.getElementById('clock').textContent=h+':'+String(d.getMinutes()).padStart(2,'0')+' '+a;document.getElementById('date').textContent=d.toLocaleDateString('en-US',{weekday:'short'})+' • '+d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
-tick();setInterval(tick,10000);
-async function loadWeather(){try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=41.47&longitude=-74.02&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York');let j=await r.json();let t=Math.round(j.current.temperature_2m);let hum=j.current.relative_humidity_2m;let s=Math.round(j.current.wind_speed_10m);let dir=j.current.wind_direction_10m;let dirs=['N','NE','E','SE','S','SW','W','NW'];let dName=dirs[Math.round(dir/45)%8];let c=j.current.weather_code;let cond=c==0?'Clear':c<=3?'Partly Cloudy':c<=48?'Foggy':c<=67?'Rain':c<=77?'Snow':'Cloudy';let icon=c==0?'☀️':c<=3?'🌤️':c<=48?'🌫️':c<=67?'🌧️':c<=77?'❄️':'☁️';document.getElementById('wTemp').textContent=icon+' '+t+'°F '+cond;document.getElementById('wDetail').textContent='Wind '+s+' mph '+dName+' • Humidity '+hum+'% • New Windsor NY';let bar=document.getElementById('alertBar');if(c>=51){bar.className='alerts red';document.getElementById('alertText').textContent=cond+' in New Windsor — Use Caution on Roads';}else if(c>=45){bar.className='alerts';document.getElementById('alertText').textContent=cond+' — Low Visibility Possible';}else{bar.className='alerts green';document.getElementById('alertText').textContent='No Active Alerts • '+cond+' • New Windsor NY';}}catch(e){}}
-loadWeather();setInterval(loadWeather,600000);
-</script>
-</body>
-</html>
+<div class="ocol">
+<div class="card"><h4>CO DETECTORS</h4><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-444</span></span></div></div>
+<div class="card"><h4>WIRES DOWN / BURNING</h4><div class="units"><span class="ord"><span class="num">1st</span><span
