@@ -28,7 +28,7 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 .slide-title span{float:right;font-size:11px;color:#9fb8d8;font-weight:900}
 .duty-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;flex:1;min-height:0}
 .truck{background:#0a2d5e;border:1px solid #1a5fb0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.truck .top{padding:12px 14px;font-weight:900;font-size:17px;letter-spacing:.3px}
+.truck .top{padding:12px 14px;font-weight:900;font-size:17px}
 .truck.c444 .top{background:#2d3a2a}
 .truck.c445 .top{background:#2a3a8a}
 .truck.c446 .top{background:#d9a400;color:#000}
@@ -37,7 +37,6 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 .truck h5{font-size:10px;color:#ffe600;letter-spacing:.8px}
 .truck .officer{font-size:13px;font-weight:900}
 .truck ul{list-style:none;font-size:12.5px;color:#dbe8ff;line-height:1.55}
-.truck ul li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title{text-align:center}
 .title h3{font-size:26px;color:#ffe600}
 .title p{font-size:11px;color:#9fb8d8;margin-top:5px;font-weight:900}
@@ -62,38 +61,36 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 </div>
 <div class="alerts" id="alertBar">⚠ WEATHER ALERT: <span class="text" id="alertText">No Active Alerts • New Windsor NY</span></div>
 
-<!-- SLIDE 1: OCTOBER TRUCK DUTY - FROM PHOTO -->
 <div class="slide active" id="slide1">
-  <div class="slide-title">🚒 OCTOBER TRUCK DUTY LIST <span>OFFICER / FIREFIGHTERS / CHAUFFEURS / TRAINEES</span></div>
+  <div class="slide-title">🚒 DECEMBER TRUCK DUTY LIST <span>RANDOMIZED • OFFICER / FIREFIGHTERS / CHAUFFEURS / TRAINEES</span></div>
   <div class="duty-grid">
     <div class="truck c444"><div class="top">ENGINE 444</div><div class="body">
       <div><h5>OFFICER</h5><div class="officer">Lt. N. Hinspeter</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>T. Callahan</li><li>A. Cruz-Martinez</li><li>J. Vargas</li><li>W. Bravo</li><li>G. Resto</li><li>N. Cabarin</li><li>J. Cruz</li></ul></div>
-      <div><h5>CHAUFFEURS</h5><ul><li>M. Saylor</li><li>T. Lesko</li><li>C. Molina</li></ul></div>
-      <div><h5>DRIVER TRAINEES</h5><ul><li>J. Vargas</li><li>Y. Rivera</li><li>T. Callahan</li></ul></div>
+      <div><h5>FIREFIGHTERS</h5><ul><li>N. Seymour</li><li>J. Acuna</li><li>W. Bravo</li><li>G. Resto</li><li>M. Conley</li><li>C. Padila</li><li>X. Williams</li></ul></div>
+      <div><h5>CHAUFFEURS</h5><ul><li>J. Hill</li><li>W. Hinspeter</li><li>C. Molina</li></ul></div>
+      <div><h5>DRIVER TRAINEES</h5><ul><li>Y. Rivera</li><li>T. Callahan</li><li>A. Cruz (446 Only)</li></ul></div>
     </div></div>
     <div class="truck c445"><div class="top">SQUAD 445</div><div class="body">
       <div><h5>OFFICER</h5><div class="officer">Lt. R. Krauss</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>Y. Rivera</li><li>S. Hinspeter</li><li>T. Truong</li><li>M. Conley</li><li>C. Padila</li><li>C. Trinka</li><li>J. Williams</li></ul></div>
-      <div><h5>CHAUFFEURS</h5><ul><li>W. Hinspeter</li><li>D. Olsen</li><li>J. Hill</li></ul></div>
-      <div><h5>DRIVER TRAINEES</h5><ul><li>C. Padila</li><li>J. Callahan</li></ul></div>
+      <div><h5>FIREFIGHTERS</h5><ul><li>M. Conley</li><li>T. Schulterbrandt</li><li>C. Trinka</li><li>T. Callahan</li><li>J. Vargas</li><li>K. Colvill</li><li>J. Cruz</li></ul></div>
+      <div><h5>CHAUFFEURS</h5><ul><li>W. Farrenkoph</li><li>M. Saylor</li><li>T. Lesko</li></ul></div>
+      <div><h5>DRIVER TRAINEES</h5><ul><li>J. Callahan</li><li>N. Seymour</li></ul></div>
     </div></div>
     <div class="truck c446"><div class="top">ENGINE 446</div><div class="body">
       <div><h5>OFFICER</h5><div class="officer">Lt. J. Callahan</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>X. Williams</li><li>S. Verducci</li><li>M. Conley</li><li>N. Seymour</li><li>J. Acuna</li><li>E. Alvarez</li><li>K. Colvill</li></ul></div>
-      <div><h5>CHAUFFEURS</h5><ul><li>W. Farrenkoph</li><li>S. McGrath</li><li>R. Robledo</li></ul></div>
-      <div><h5>DRIVER TRAINEES</h5><ul><li>A. Cruz (446 Only)</li><li>N. Seymour</li></ul></div>
+      <div><h5>FIREFIGHTERS</h5><ul><li>T. Truong</li><li>J. Williams</li><li>A. Cruz-Martinez</li><li>N. Cabarin</li><li>S. Hinspeter</li><li>S. Verducci</li><li>E. Alvarez</li></ul></div>
+      <div><h5>CHAUFFEURS</h5><ul><li>S. McGrath</li><li>R. Robledo</li><li>D. Olsen</li></ul></div>
+      <div><h5>DRIVER TRAINEES</h5><ul><li>J. Vargas</li><li>C. Padila</li></ul></div>
     </div></div>
     <div class="truck c448"><div class="top">UTILITY 448</div><div class="body">
       <div><h5>OFFICER</h5><div class="officer">Cpt. J. Resto</div></div>
-      <div><h5>FIREFIGHTERS</h5><ul><li>T. Schulterbrandt</li></ul></div>
+      <div><h5>FIREFIGHTERS</h5><ul><li>Y. Rivera</li></ul></div>
       <div><h5>CHAUFFEURS</h5><ul><li>—</li></ul></div>
       <div><h5>DRIVER TRAINEES</h5><ul><li>—</li></ul></div>
     </div></div>
   </div>
 </div>
 
-<!-- SLIDE 2: ORDER OF RESPONSE -->
 <div class="slide" id="slide2">
   <div class="title"><h3>ORDER OF RESPONSE</h3><p>1st → 2nd → 3rd → 4th → 5th</p></div>
   <div class="ogrid">
