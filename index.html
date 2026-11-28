@@ -21,6 +21,9 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 .alerts .text{font-weight:700}
 .alerts.red{background:#e11d2e;color:#fff}
 .alerts.green{background:#16a34a;color:#fff}
+.ticker{background:#0a2d5e;border-top:2px solid #00bfff;border-bottom:2px solid #00bfff;overflow:hidden;white-space:nowrap;margin:10px 20px 0;border-radius:8px;padding:8px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:scroll 30s linear infinite;font-weight:900;font-size:14px;color:#ffe600}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .slide{display:none;flex:1;flex-direction:column;padding:14px 20px 10px;gap:10px;min-height:0;justify-content:center;align-items:center;text-align:center}
 .slide.active{display:flex}
 .slide-title{font-size:20px;letter-spacing:.5px;width:100%;text-align:center}
@@ -62,44 +65,4 @@ body{background:#011230;color:#fff;min-height:100vh;display:flex;flex-direction:
 <div class="right"><div class="time" id="clock">--:--</div><div class="date" id="date">--</div></div>
 </div>
 <div class="alerts" id="alertBar">⚠ WEATHER ALERT: <span class="text" id="alertText">No Active Alerts • New Windsor NY</span></div>
-<div class="slide active" id="slide1">
-<div class="slide-title">🚒 DECEMBER TRUCK DUTY LIST <span>RANDOMIZED • OFFICER / FIREFIGHTERS / CHAUFFEURS / TRAINEES</span></div>
-<div class="duty-grid">
-<div class="truck c444"><div class="top">ENGINE 444</div><div class="body">
-<div><h5>OFFICER</h5><div class="officer">Lt. N. Hinspeter</div></div>
-<div><h5>FIREFIGHTERS</h5><ul><li>N. Seymour</li><li>J. Acuna</li><li>W. Bravo</li><li>G. Resto</li><li>M. Conley</li><li>C. Padila</li><li>X. Williams</li></ul></div>
-<div><h5>CHAUFFEURS</h5><ul><li>J. Hill</li><li>W. Hinspeter</li><li>C. Molina</li></ul></div>
-<div><h5>DRIVER TRAINEES</h5><ul><li>Y. Rivera</li><li>T. Callahan</li><li>A. Cruz (446 Only)</li></ul></div>
-</div></div>
-<div class="truck c445"><div class="top">SQUAD 445</div><div class="body">
-<div><h5>OFFICER</h5><div class="officer">Lt. R. Krauss</div></div>
-<div><h5>FIREFIGHTERS</h5><ul><li>M. Conley</li><li>T. Schulterbrandt</li><li>C. Trinka</li><li>T. Callahan</li><li>J. Vargas</li><li>K. Colvill</li><li>J. Cruz</li></ul></div>
-<div><h5>CHAUFFEURS</h5><ul><li>W. Farrenkoph</li><li>M. Saylor</li><li>T. Lesko</li></ul></div>
-<div><h5>DRIVER TRAINEES</h5><ul><li>J. Callahan</li><li>N. Seymour</li></ul></div>
-</div></div>
-<div class="truck c446"><div class="top">ENGINE 446</div><div class="body">
-<div><h5>OFFICER</h5><div class="officer">Lt. J. Callahan</div></div>
-<div><h5>FIREFIGHTERS</h5><ul><li>T. Truong</li><li>J. Williams</li><li>A. Cruz-Martinez</li><li>N. Cabarin</li><li>S. Hinspeter</li><li>S. Verducci</li><li>E. Alvarez</li></ul></div>
-<div><h5>CHAUFFEURS</h5><ul><li>S. McGrath</li><li>R. Robledo</li><li>D. Olsen</li></ul></div>
-<div><h5>DRIVER TRAINEES</h5><ul><li>J. Vargas</li><li>C. Padila</li></ul></div>
-</div></div>
-<div class="truck c448"><div class="top">UTILITY 448</div><div class="body">
-<div><h5>OFFICER</h5><div class="officer">Cpt. J. Resto</div></div>
-<div><h5>FIREFIGHTERS</h5><ul><li>Y. Rivera</li></ul></div>
-<div><h5>CHAUFFEURS</h5><ul><li>—</li></ul></div>
-<div><h5>DRIVER TRAINEES</h5><ul><li>—</li></ul></div>
-</div></div>
-</div>
-</div>
-<div class="slide" id="slide2">
-<div class="title"><h3>ORDER OF RESPONSE</h3><p>NUMBER IS NOW ON EACH TRUCK — READ LEFT TO RIGHT</p></div>
-<div class="ogrid">
-<div class="ocol">
-<div class="card"><h4>STRUCTURE FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="note" style="color:#cfe0ff">INCLUDING AUTOMATIC ALARMS, CHIMNEY FIRES, SMOKE / ODOR INVESTIGATIONS</div><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">M-448</span></span></div></div>
-<div class="card"><h4>VEHICLE FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">M-448</span></span></div></div>
-<div class="card"><h4>MVA / EXTRACTION</h4><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">M-448</span></span></div></div>
-<div class="card"><h4>BRUSH FIRES</h4><div class="note">DURING INCLEMENT WEATHER ENGINE 446 WILL RESPOND FIRST</div><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-444</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">M-448</span></span><span class="arrow">→</span><span class="ord"><span class="num">4th</span><span class="unit">RESCUE-445</span></span></div></div>
-</div>
-<div class="ocol">
-<div class="card"><h4>CO DETECTORS</h4><div class="units"><span class="ord"><span class="num">1st</span><span class="unit">RESCUE-445</span></span><span class="arrow">→</span><span class="ord"><span class="num">2nd</span><span class="unit">ENGINE-446</span></span><span class="arrow">→</span><span class="ord"><span class="num">3rd</span><span class="unit">ENGINE-444</span></span></div></div>
-<div class="card"><h4>WIRES DOWN / BURNING</h4><div class="units"><span class="ord"><span class="num">1st</span><span
+<div class="ticker"><span id="tickerText">🌤️ NEW WINDSOR NY WEATHER •
