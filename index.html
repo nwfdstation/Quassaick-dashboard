@@ -331,21 +331,21 @@
 .split{flex-direction:column}
 .stage{flex:1 1 auto;width:100%}
 .rail{flex:0 0 30dvh;width:100%;border-left:none;border-top:3px solid #00bfff}
-/* Officers slide: four compact sections in a 2x2 grid so every name fits the shorter stage */
-#slide-officers{gap:4px;padding:6px 8px 3px}
-#slide-officers .title h3{font-size:20px;white-space:normal;line-height:1.1}
-#slide-officers .title p{font-size:9px;letter-spacing:.4px}
-.officers-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;gap:6px;overflow-y:auto}
-.officer-section{padding:5px 6px}
-.officer-section h4{font-size:11px;line-height:1.15;min-height:1.15em;padding-bottom:4px;margin-bottom:5px}
-.officer-section:nth-child(n+3) h4{min-height:2.3em}
-.officer-section ul{gap:3px}
-.officer-section.board ul{gap:3px}
-.officer-section li{font-size:12px;line-height:1.12}
-.officer-section .role{font-size:6.5px;letter-spacing:.5px}
-.officer-section .name,.officer-section.board .name{font-size:12px;line-height:1.12;overflow-wrap:break-word}
-.officer-section.commissioners ul{gap:1px}
-.officer-section.commissioners .name{font-size:11.5px}
+/* Officers slide: four compact sections in a 2x2 grid so every name fits the shorter stage.
+   Type and spacing scale with viewport height (dvh) so both rows fit the stage
+   without scrolling at phone portrait sizes; the bottom row is taller because
+   the Commissioners box carries the most names. */
+#slide-officers{gap:3px;padding:5px 7px 2px}
+#slide-officers .title h3{font-size:min(clamp(11.5px,2.8dvh - 6.2px,18px),4.2vw);white-space:nowrap;line-height:1.05}
+#slide-officers .title p{font-size:clamp(7px,1.15dvh,9.5px);letter-spacing:.4px;white-space:nowrap}
+.officers-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(3px,.7dvh,6px);overflow:hidden}
+.officer-section{padding:clamp(3px,.6dvh,5px) 5px;border-radius:10px}
+.officer-section h4{font-size:min(clamp(6.8px,1.75dvh - 3.8px,10.5px),2.5vw);line-height:1.05;min-height:1.05em;letter-spacing:.2px;white-space:nowrap;padding-bottom:2px;margin-bottom:3px}
+.officer-section ul{gap:clamp(1px,.3dvh,3px)}
+.officer-section.board ul{gap:clamp(1px,.3dvh,3px)}
+.officer-section li{font-size:clamp(7.2px,2.25dvh - 5px,13px);line-height:1.05}
+.officer-section .role{font-size:clamp(4.2px,1.15dvh - 2.5px,7px);letter-spacing:.4px;line-height:1.05}
+.officer-section .name,.officer-section.board .name{font-size:clamp(7.2px,2.25dvh - 5px,13px);line-height:1.05;overflow-wrap:break-word}
 }
 @media(max-width:900px) and (orientation:landscape) and (max-height:500px){
 .split{flex-direction:row}
@@ -353,8 +353,8 @@
 .rail{flex:0 0 25%;width:25%;border-top:none;border-left:3px solid #00bfff}
 #slide-officers .title h3{font-size:17px}
 #slide-officers .title p{font-size:8px}
-.officers-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:min-content;gap:6px;overflow-y:auto}
-.officer-section h4{font-size:11px;min-height:2.3em}
+.officers-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);grid-auto-rows:min-content;gap:6px;overflow-y:auto}
+.officer-section h4{font-size:11px;min-height:2.3em;white-space:normal}
 .officer-section:nth-child(n+3) h4{min-height:2.3em}
 .officer-section li{font-size:11.5px;line-height:1.12}
 .officer-section .name,.officer-section.board .name{font-size:11.5px}
@@ -476,7 +476,7 @@
 <div class="rrow"><div class="rlabel"><b>⚠️ CO DETECTORS</b><span></span></div><div class="rflow"><span class="step"><i>1st</i><b>SQUAD 445</b></span><span class="arr">→</span><span class="step"><i>2nd</i><b>ENGINE 446</b></span><span class="arr">→</span><span class="step"><i>3rd</i><b>ENGINE 444</b></span></div></div>
 <div class="rrow"><div class="rlabel"><b>⚡ WIRES DOWN / BURNING</b><span></span></div><div class="rflow"><span class="step"><i>1st</i><b>SQUAD 445</b></span><span class="arr">→</span><span class="step"><i>2nd</i><b>ENGINE 444</b></span><span class="arr">→</span><span class="step"><i>3rd</i><b>U-448</b></span></div></div>
 <div class="rrow"><div class="rlabel"><b>🚁 HELICOPTER STANDBY</b><span></span></div><div class="rflow"><span class="step"><i>1st</i><b>SQUAD 445</b></span><span class="arr">→</span><span class="step"><i>2nd</i><b>ENGINE 446</b></span></div></div>
-<div class="rrow"><div class="rlabel"><b>🤝 MUTUAL AID ENGINE</b><span>E446 TO NFD ALL OTHER APPARATUS TO BE REQUESTED BY NWFD O.I.C.</span></div><div class="rflow"><span class="step"><i>1st</i><b>ENGINE 444</b></span></div></div>
+<div class="rrow"><div class="rlabel"><b>🤝 MUTUAL AID ENGINE</b><span></span></div><div class="rflow"><span class="step"><i>1st</i><b>ENGINE 446</b></span></div></div>
 <div class="rrow"><div class="rlabel"><b>🧰 PUBLIC SERVICE CALLS</b><span></span></div><div class="rflow"><span class="step"><i>1st</i><b>U-448</b></span><span class="arr">→</span><span class="step"><i>2nd</i><b>SQUAD 445</b></span></div></div>
 <div class="rrow"><div class="rlabel"><b>⛽ FUEL FARM</b><span>HIGH HAZARD</span></div><div class="rflow"><span class="step"><i>1st</i><b>ENGINE 446</b></span><span class="arr">→</span><span class="step"><i>2nd</i><b>U-448</b></span><span class="arr">→</span><span class="step"><i>3rd</i><b>TR-449</b></span><span class="arr">→</span><span class="step"><i>4th</i><b>SQUAD 445</b></span><span class="arr">→</span><span class="step"><i>5th</i><b>ENGINE 444</b></span></div></div>
 </div></div>
